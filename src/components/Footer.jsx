@@ -27,7 +27,7 @@ export default function Footer() {
         </nav>
 
         <p className="text-sm leading-6 text-[#71717A] dark:text-[#A1A1AA]">
-          © {new Date().getFullYear()} John Doe. All rights reserved.
+          © {new Date().getFullYear()} Caio Ligabo. All rights reserved.
         </p>
       </div>
     </footer>

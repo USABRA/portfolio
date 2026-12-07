@@ -7,7 +7,7 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules', 'dist', 'public'],
+    ignores: ['node_modules', 'dist', 'public', '.next', 'out'],
   },
   js.configs.recommended,
   react.configs.flat.recommended,

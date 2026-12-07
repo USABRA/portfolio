@@ -1,73 +1,28 @@
-import Image from "next/image";
-
-const socialLinks = [
-  {
-    name: "LinkedIn",
-    icon: "linkedin",
-    href: "https://www.linkedin.com/",
-  },
-  {
-    name: "X",
-    icon: "x",
-    href: "https://x.com/",
-  },
-  {
-    name: "GitHub",
-    icon: "github",
-    href: "https://github.com/",
-  },
-];
+import Link from "next/link";
+import { profile } from "@/data/profile";
 
 export default function Intro() {
   return (
     <section className="home-intro" aria-labelledby="intro-title">
-      <Image
-        src="/about/portrait.png"
-        alt="Profile portrait"
-        width={64}
-        height={64}
-        priority
-        className="home-avatar"
-      />
-
-      <h1 id="intro-title">
-        Software engineer, father, and believer
-      </h1>
-
-      <p className="home-bio">
-        Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi
-        Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi
-        Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi
-        Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi..
+      <div
+        className="flex h-16 w-16 items-center justify-center rounded-full bg-teal-600 text-xl font-bold text-white"
+        aria-hidden="true"
+      >
+        CL
+      </div>
+      <p className="mt-6 text-sm font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400">
+        Caio Ligabo · Utah
       </p>
-
-      <nav className="home-socials" aria-label="Social media">
-        {socialLinks.map((social) => (
-          <a
-            key={social.icon}
-            href={social.href}
-            aria-label={social.name}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Image
-              src={`/about/${social.icon}-light.svg`}
-              alt=""
-              width={20}
-              height={20}
-              className="dark:hidden"
-            />
-
-            <Image
-              src={`/about/${social.icon}-dark.svg`}
-              alt=""
-              width={20}
-              height={20}
-              className="hidden dark:block"
-            />
-          </a>
-        ))}
-      </nav>
+      <h1 id="intro-title">{profile.headline}</h1>
+      <p className="home-bio">{profile.bio}</p>
+      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-teal-700 dark:text-teal-400">
+        <Link href="/projects/">
+          Explore my projects <span aria-hidden="true">→</span>
+        </Link>
+        <a href={profile.github} target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
   );
 }

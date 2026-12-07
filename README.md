@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Caio Ligabo — Portfolio
 
-## Getting Started
+Personal portfolio for CS 220 at Ensign College, built with React, Next.js, and Tailwind CSS.
 
-First, run the development server:
+- Website (once deployed): https://usabra.github.io/portfolio/
+- Repository: https://github.com/USABRA/portfolio
+
+## Template provenance
+
+The source was copied from [CS220-portfolio-template-usabra](https://github.com/Ensign-College/CS220-portfolio-template-usabra), commit `7e09427cfcd327ecd4943cc374f827ffbf4df326`. The group’s page structure, components, styling, and assets form the starting point. The existing local theme-persistence improvement was carried over as well.
+
+At the time of copying, the instructor-provided repository was not marked as a GitHub template (`is_template: false`). Consequently, GitHub’s “Use this template” flow was unavailable. This is an independent copy, not a repository generated with that flow. If generated-template provenance is required for grading, the instructor needs to enable the template setting and confirm the accepted creation method.
+
+## Personalization
+
+- Home: personal introduction, development notes, education, leadership, and skills.
+- About: biography, Ensign College studies, languages, and public project links.
+- Projects: portfolio, Lumina Connection, Innovation Club, and Ward Buddy concept.
+- Uses: personal workstation and development tools.
+- Three statically generated article pages.
+- Persistent light/dark theme, mobile navigation, keyboard focus, and skip link.
+- GitHub Pages static export, with all internal navigation under `/portfolio/`.
+
+## Run locally
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000/portfolio/.
 
-You can start editing the page by modifying `app/page.jsx`. The page auto-updates as you edit the file.
+## Validate
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm run lint:check
+npm run format:check
+npm run build
+```
 
-## Learn More
+The build writes the static website to `out/`. No server or environment secrets are required. The template’s empty Button test file is retained; it is not a functional test suite.
 
-To learn more about Next.js, take a look at the following resources:
+## Publish
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create the **public** repository `USABRA/portfolio`, with `main` as its default branch.
+2. Push this project to `main`.
+3. In **Settings → Pages → Build and deployment**, select **GitHub Actions**.
+4. Run **Deploy portfolio to GitHub Pages** from Actions if the first push happened before Pages was enabled.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+The included workflow checks lint, builds the static site, and deploys `out/`. Each push to `main` publishes the latest version.
 
-## Deploy on Vercel
+## Update content
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Profile and project cards: `src/data/profile.js`
+- Articles: `src/data/articles.js`
+- Biography: `src/app/about/page.jsx`
+- Tools: `src/components/Uses/usesData.js`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The “Connect” action links to GitHub; this static site does not collect visitor email addresses.

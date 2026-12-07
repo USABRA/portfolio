@@ -1,83 +1,62 @@
-import Image from "next/image";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import PageShell from "@/components/PageShell";
 import AboutContactLinks from "@/components/About/AboutContactLinks";
 
-// Route metadata is required alongside the page in the Next.js app router.
 // eslint-disable-next-line react-refresh/only-export-components
 export const metadata = {
-  title: "Portfolio - About",
-  description: "The about page of my portfolio.",
+  title: "About",
+  description: "Get to know Caio Ligabo, a software engineering student and founder of the Ensign Innovation Club.",
 };
 
-const biographyParagraph =
-  "Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi..";
-
-const biographyParagraphs = [
-  biographyParagraph,
-  biographyParagraph,
-  biographyParagraph,
-  biographyParagraph,
+const paragraphs = [
+  "I’m Caio Ligabo, a Brazilian software engineering student at Ensign College in Salt Lake City, Utah. I’m interested in the point where technology, business, and people meet: understanding a problem and building something useful around it.",
+  "In CS 220, I’m developing my skills in HTML, CSS, JavaScript, React, and Next.js. Working on a shared portfolio template has also given me practice with Git, pull requests, responsive layouts, and reusable components.",
+  "Beyond the classroom, I’m developing Lumina Connection, a product focused on helping field professionals turn meetings into clear next steps. It gives me a chance to think about the full experience, from the problem a user faces to the workflow that could help them.",
+  "I also founded the Ensign Innovation Club to bring students from different majors together. I believe good ideas become stronger when people contribute different skills, ask questions, and build together.",
+  "Portuguese is my native language, I speak English fluently and conversational Spanish, and I’m learning Italian. I enjoy working across cultures and learning from people whose experiences are different from mine.",
 ];
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-black">
-      <div className="mx-auto flex min-h-screen max-w-[1280px] flex-col bg-white dark:bg-[#17171A] xl:ring-1 xl:ring-inset xl:ring-[#F4F4F5] dark:xl:ring-transparent">
-        <div className="px-4 xl:px-24 xl:[&>header]:py-[18px]">
-          <Navbar active="About" />
-        </div>
-
-        <main className="flex-1 px-4 pb-16 xl:px-36 xl:pb-16 xl:pt-6">
-          <div className="grid grid-cols-1 gap-y-6 pt-6 xl:grid-cols-[464px_464px] xl:grid-rows-[452px_348px] xl:gap-x-16 xl:gap-y-6 xl:pt-0 dark:xl:grid-rows-[474px_326px] dark:xl:gap-x-6">
-            <figure className="relative aspect-[392/452] w-full overflow-hidden xl:col-start-2 xl:row-start-1 xl:aspect-auto xl:h-[452px] xl:rounded-xl dark:xl:h-[474px] dark:xl:w-[462px]">
-              <Image
-                src="/about/portrait.png"
-                alt="Portrait of Jane"
-                width={1024}
-                height={999}
-                sizes="(min-width: 1280px) 464px, 100vw"
-                className="absolute left-[-33.27%] top-[-0.04%] h-[125.35%] w-[148.16%] max-w-none xl:left-[-20.21%] xl:top-[-0.07%] xl:h-[123.14%] xl:w-[122.95%] dark:xl:left-[-24.03%] dark:xl:top-[-0.04%] dark:xl:h-[124.76%] dark:xl:w-[131.26%]"
-              />
-            </figure>
-
-            <section
-              aria-labelledby="about-heading"
-              className="flex flex-col gap-6 xl:col-start-1 xl:row-span-2 xl:row-start-1"
-            >
-              <h1
-                id="about-heading"
-                className="text-[32px] font-bold leading-10 tracking-[-0.0032px] text-[#272729] dark:text-[#F4F4F5] xl:text-5xl xl:leading-[56px] xl:tracking-[-0.008px]"
-              >
-                <span className="dark:hidden xl:dark:block">
-                  I’m Jane. I live in New York City, where I develop the future.
-                </span>
-
-                <span className="hidden dark:block xl:dark:hidden">
-                  <span className="block">Software engineer, father, and</span>
-                  <span className="block">believer</span>
-                </span>
-              </h1>
-
-              {biographyParagraphs.map((paragraph, index) => (
-                <p
-                  key={`biography-${index + 1}`}
-                  className="text-base leading-7 text-[#52525B] dark:text-[#A1A1AA]"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </section>
-
-            <div className="xl:col-start-2 xl:row-start-2">
-              <AboutContactLinks />
-            </div>
+    <PageShell active="About">
+      <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+        <section>
+          <p className="mb-5 text-sm font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400">
+            About me
+          </p>
+          <h1 className="page-heading">I’m Caio. I’m learning to build things that help people.</h1>
+          <div className="mt-8 space-y-6">
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph} className="page-copy">
+                {paragraph}
+              </p>
+            ))}
           </div>
-        </main>
-
-        {/* Shared footer (Caio) */}
-        <Footer />
+        </section>
+        <aside className="space-y-8">
+          <div className="rounded-3xl border border-teal-100 bg-teal-50 px-8 py-12 dark:border-teal-900 dark:bg-teal-950/40">
+            <div aria-hidden="true" className="text-8xl font-bold tracking-tighter text-teal-700 dark:text-teal-400">
+              CL<span className="text-teal-400 dark:text-teal-600">.</span>
+            </div>
+            <p className="mt-10 text-xl font-bold text-zinc-800 dark:text-zinc-100">Caio Ligabo</p>
+            <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+              Student. Builder. Community leader.
+            </p>
+            <dl className="mt-8 space-y-5 border-t border-teal-200 pt-6 text-sm dark:border-teal-900">
+              <div>
+                <dt className="text-zinc-500 dark:text-zinc-400">Based in</dt>
+                <dd className="mt-1 font-medium text-zinc-800 dark:text-zinc-200">Utah, United States</dd>
+              </div>
+              <div>
+                <dt className="text-zinc-500 dark:text-zinc-400">Studying</dt>
+                <dd className="mt-1 font-medium text-zinc-800 dark:text-zinc-200">
+                  Software Engineering · Ensign College
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <AboutContactLinks />
+        </aside>
       </div>
-    </div>
+    </PageShell>
   );
 }

@@ -2,9 +2,9 @@
   --home-surface: #ffffff;
   --home-text: #27272a;
   --home-body: #52525b;
-  --home-muted: #a1a1aa;
+  --home-muted: #71717a;
   --home-border: #f0f0f2;
-  --home-accent: #14b8a6;
+  --home-accent: #0f766e;
 
   min-height: 100vh;
   background: #fafafa;
@@ -383,7 +383,7 @@
   width: calc(100% - 48px);
   max-width: 992px;
   margin-inline: auto;
-  padding: 40px 0 120px;
+  padding: 40px 0 48px;
 }
 
 .home-page footer p {
@@ -462,7 +462,8 @@
   --home-surface: #18181b;
   --home-text: #f4f4f5;
   --home-body: #a1a1aa;
-  --home-muted: #71717a;
+  --home-muted: #a1a1aa;
+  --home-accent: #2dd4bf;
   --home-border: #27272a;
 
   background: #09090b;

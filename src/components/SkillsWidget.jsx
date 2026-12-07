@@ -1,57 +1,32 @@
 import BrandIcon from "./BrandIcon";
 
 const skills = [
-  { name: "HTML", icon: "html", level: 35 },
-  { name: "CSS", icon: "css", level: 35 },
-  { name: "JavaScript", icon: "javascript", level: 35 },
+  { name: "HTML & accessibility", icon: "html", detail: "Semantic structure and usable interfaces" },
+  { name: "CSS & responsive design", icon: "css", detail: "Tailwind CSS, layouts, and mobile styles" },
+  { name: "JavaScript & React", icon: "javascript", detail: "Components, state, and Next.js pages" },
 ];
 
 export default function SkillsWidget() {
   return (
     <section className="home-card">
-      <h2 className="home-card-title">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-        >
-          <path d="m13 2-9 12h7l-1 8 10-13h-7z" />
-        </svg>
-
-        Skills
-      </h2>
-
-      <p className="home-card-description">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-        Ut et massa mi.
-      </p>
-
+      <h2 className="home-card-title">What I’m learning</h2>
+      <p className="home-card-description">Skills I’m practicing in CS 220 and my own projects.</p>
       <ul className="home-skills-list">
         {skills.map((skill) => (
           <li key={skill.name} className="home-skill-item">
-            <span className="home-brand">
+            <span className="home-brand" aria-hidden="true">
               <BrandIcon name={skill.icon} />
             </span>
-
             <div className="home-skill-details">
               <h3>{skill.name}</h3>
-
-              <div
-                className="home-progress"
-                role="progressbar"
-                aria-label={skill.name}
-                aria-valuenow={skill.level}
-                aria-valuemin={0}
-                aria-valuemax={100}
-              >
-                <span style={{ width: `${skill.level}%` }} />
-              </div>
+              <p className="text-xs leading-5 text-zinc-600 dark:text-zinc-400">{skill.detail}</p>
             </div>
           </li>
         ))}
       </ul>
+      <p className="mt-5 border-t border-zinc-100 pt-4 text-sm leading-6 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+        Also practicing Git, GitHub pull requests, and teamwork.
+      </p>
     </section>
   );
 }

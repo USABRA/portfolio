@@ -1,48 +1,29 @@
-import BrandIcon from "./BrandIcon";
-
 const experiences = [
-  { company: "Slack", icon: "slack", period: "2016 - Present" },
-  { company: "Spotify", icon: "spotify", period: "2014 - 2015" },
-  { company: "Audible", icon: "audible", period: "2012 - 2013" },
-  { company: "Microsoft", icon: "microsoft", period: "2010 - 2011" },
+  { name: "Ensign College", initials: "EC", role: "Software Engineering student", period: "2026 – Present" },
+  { name: "Innovation Club", initials: "IC", role: "Founder & President", period: "2026 – Present" },
+  { name: "Lumina Connection", initials: "LC", role: "Personal product project", period: "In development" },
 ];
 
 export default function WorkWidget() {
   return (
     <section className="home-card">
-      <h2 className="home-card-title">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-        >
-          <rect x="3" y="7" width="18" height="14" rx="3" />
-          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-          <path d="M3 12a24 24 0 0 0 18 0M10 13v2h4v-2" />
-        </svg>
-
-        Work
-      </h2>
-
+      <h2 className="home-card-title">Education & experience</h2>
       <p className="home-card-description">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-        Ut et massa mi.
+        Learning through coursework, building products, and leading a student initiative.
       </p>
-
       <ul className="home-work-list">
         {experiences.map((experience) => (
-          <li key={experience.company} className="home-work-item">
-            <span className="home-brand">
-              <BrandIcon name={experience.icon} />
+          <li key={experience.name} className="home-work-item">
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 text-xs font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-300"
+            >
+              {experience.initials}
             </span>
-
             <div className="home-work-details">
-              <h3>{experience.company}</h3>
-
+              <h3>{experience.name}</h3>
               <div className="home-work-meta">
-                <span>Software Engineer</span>
+                <span>{experience.role}</span>
                 <span>{experience.period}</span>
               </div>
             </div>
